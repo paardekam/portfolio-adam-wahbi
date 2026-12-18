@@ -677,3 +677,70 @@ dt {
     grid-column: 6 / -1;
   }
 }
+
+/* Contact en footer delen het donkere vlak. */
+.contact,
+.foot {
+  --accent: var(--accent-on-ink);
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+.contact {
+  padding-block: var(--space-6);
+}
+
+.contact .grid {
+  row-gap: var(--space-4);
+}
+
+.contact dt {
+  color: var(--line);
+}
+
+.contact__list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.contact__list dd {
+  font: 650 var(--size-h3) / 1.2 var(--display);
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.contact__list a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  min-height: var(--tap);
+}
+
+.foot__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--ink-soft);
+}
+
+.foot p:first-child {
+  margin-right: auto;
+}
+
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+@media (min-width: 60rem) {
+  .contact h2 {
+    grid-column: 1 / span 4;
+  }
+
+  .contact__list {
+    grid-column: 6 / -1;
+  }
+}
