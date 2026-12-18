@@ -231,3 +231,98 @@ a {
 .skip:focus {
   transform: none;
 }
+
+/* Navigatie */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--bar);
+}
+
+.bar__name {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-right: auto;
+  font: 750 1.125rem / 1 var(--display);
+  font-stretch: 112%;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bar .button {
+  padding-inline: var(--space-2);
+}
+
+.bar__menu {
+  order: 3;
+}
+
+.bar__nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.bar__nav a:not(.button) {
+  text-decoration-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bar__nav a:not(.button):hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (max-width: 59.99rem) {
+  .bar__nav {
+    position: fixed;
+    inset: var(--bar) 0 auto;
+    width: 100%;
+    margin: 0;
+    padding: var(--space-2) var(--edge) var(--space-3);
+    border: 0;
+    border-bottom: var(--stroke) solid var(--ink);
+    background: var(--sheet);
+    color: var(--ink);
+  }
+
+  .bar__nav a:not(.button) {
+    min-height: 3.25rem;
+    font-size: 1.25rem;
+  }
+
+  .bar__nav .button {
+    margin-top: var(--space-1);
+  }
+}
+
+@media (min-width: 60rem) {
+  .bar__menu {
+    display: none;
+  }
+
+  .bar__nav {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    overflow: visible;
+  }
+}
