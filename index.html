@@ -6,6 +6,7 @@
   <title>Adam Wahbi, software developer</title>
   <link rel="preload" href="assets/fonts/hubot-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/constructie.js" defer></script>
 </head>
 <body id="top">
   <a class="button button--solid skip" href="#inhoud">Naar de inhoud</a>
@@ -25,6 +26,29 @@
   <!-- @header -->
 
   <main id="inhoud" tabindex="-1">
+    <section class="hero wrap" data-spec="section">
+      <div class="name" id="naam">
+        <h1 class="name__solid"><span>Adam</span> <span>Wahbi</span></h1>
+        <div class="name__cut" aria-hidden="true" hidden>
+          <div class="name__outline"><span>Adam</span> <span>Wahbi</span></div>
+          <div class="name__metrics"></div>
+        </div>
+      </div>
+      <div class="cut" hidden>
+        <input class="cut__range" id="snede" type="range" min="0" max="100" value="58" aria-label="Snede door de naam">
+        <p class="cut__hint" aria-hidden="true">Versleep de snede om de constructie van de naam te zien.</p>
+      </div>
+      <div class="hero__text grid">
+        <p class="hero__role">Software developer</p>
+        <div class="hero__intro">
+          <p><span class="todo">[TODO: intro in één zin, wat Adam bouwt en waarmee]</span></p>
+          <p class="hero__actions">
+            <a class="button button--solid" href="#projecten">Bekijk projecten</a>
+            <a class="button" href="#contact">Neem contact op</a>
+          </p>
+        </div>
+      </div>
+    </section>
     <!-- @main -->
   </main>
 
