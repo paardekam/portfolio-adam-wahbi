@@ -264,10 +264,6 @@ a {
   padding-inline: var(--space-2);
 }
 
-.bar__menu {
-  order: 3;
-}
-
 .bar__nav a {
   display: flex;
   align-items: center;
@@ -606,6 +602,7 @@ dt {
 
   .facts--row {
     grid-template-columns: subgrid;
+    column-gap: var(--gap);
     margin-top: var(--space-3);
   }
 
@@ -853,10 +850,6 @@ dt {
 
   .bar__row {
     gap: var(--space-3);
-  }
-
-  .bar__toggle {
-    order: 2;
   }
 }
 
