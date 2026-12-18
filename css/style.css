@@ -749,12 +749,8 @@ dt {
   color: var(--sheet);
 }
 
-.bar__verb {
+.bar__long {
   display: none;
-}
-
-.bar__toggle::first-letter {
-  text-transform: uppercase;
 }
 
 .columns {
@@ -816,6 +812,32 @@ dt {
   pointer-events: none;
 }
 
+/* Labels staan buiten hun kader, zodat ze geen tekst of knoppen bedekken. */
+section[data-spec]:not(.hero)::after,
+article[data-spec]::after {
+  transform: translateY(-100%);
+}
+
+h2[data-spec]::after {
+  right: auto;
+  left: var(--label-left, 0);
+  transform: translateY(-100%);
+}
+
+.bar[data-spec]::after {
+  right: auto;
+  left: 0;
+  top: 100%;
+}
+
+h2[data-spec] {
+  align-self: start;
+}
+
+.projects > h2 {
+  --label-left: var(--edge);
+}
+
 .is-construction .columns,
 .is-construction .readout {
   opacity: 1;
@@ -844,8 +866,12 @@ dt {
 }
 
 @media (min-width: 60rem) {
-  .bar__verb {
+  .bar__long {
     display: inline;
+  }
+
+  .bar__short {
+    display: none;
   }
 
   .bar__row {
