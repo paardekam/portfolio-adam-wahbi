@@ -97,6 +97,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-padding-top: calc(var(--bar) + var(--space-2));
   -webkit-text-size-adjust: 100%;
