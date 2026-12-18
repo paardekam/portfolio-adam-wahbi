@@ -57,6 +57,58 @@
   new ResizeObserver(measure).observe(name);
   document.fonts.ready.then(measure);
 
+  // De laag over de hele pagina: kolommen, kaders en gemeten maten.
+  const toggle = document.getElementById("constructie");
+  const root = document.documentElement;
+  const parts = document.querySelectorAll("[data-spec]");
+
+  const columns = document.createElement("div");
+  columns.className = "columns";
+  columns.setAttribute("aria-hidden", "true");
+  const inner = document.createElement("div");
+  inner.className = "wrap grid";
+  columns.append(inner);
+
+  const readout = document.createElement("p");
+  readout.className = "readout";
+  readout.setAttribute("aria-hidden", "true");
+  document.body.append(columns, readout);
+
+  const inspect = () => {
+    const count = Number(getComputedStyle(root).getPropertyValue("--cols"));
+    if (inner.childElementCount !== count) {
+      inner.replaceChildren(...Array.from({ length: count }, () => {
+        const column = document.createElement("div");
+        column.style.gridColumn = "auto";
+        return column;
+      }));
+    }
+    const width = Math.round(inner.firstElementChild.getBoundingClientRect().width);
+    const gap = Math.round(parseFloat(getComputedStyle(inner).columnGap));
+    readout.textContent = `${count} kolommen van ${width} px, tussenruimte ${gap} px, venster ${innerWidth} × ${innerHeight}`;
+
+    for (const part of parts) {
+      const box = part.getBoundingClientRect();
+      const id = part.matches("section[id]") ? `#${part.id}` : "";
+      const size = part.matches("h2")
+        ? `${Math.round(parseFloat(getComputedStyle(part).fontSize))} px`
+        : `${Math.round(box.width)} × ${Math.round(box.height)}`;
+      part.dataset.label = `${part.dataset.spec}${id} ${size}`;
+    }
+  };
+
+  const setConstruction = (on) => {
+    if (on) inspect();
+    root.classList.toggle("is-construction", on);
+    toggle.setAttribute("aria-pressed", String(on));
+  };
+
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => setConstruction(toggle.getAttribute("aria-pressed") !== "true"));
+  addEventListener("resize", () => {
+    if (root.classList.contains("is-construction")) inspect();
+  });
+
   // Sluit het mobiele menu na een keuze.
   const menu = document.getElementById("menu");
   menu.addEventListener("click", (event) => {
