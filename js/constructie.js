@@ -35,7 +35,7 @@
     for (const base of baselines) {
       for (const [label, height] of [["kapitaal", cap], ["x-hoogte", x], ["basislijn", 0]]) {
         const line = document.createElement("i");
-        line.style.top = `${base - height}px`;
+        line.style.top = `${Math.round(base - height)}px`;
         const text = document.createElement("b");
         text.textContent = height ? `${label} ${Math.round(height)} px` : label;
         line.append(text);

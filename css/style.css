@@ -79,6 +79,7 @@
   --page: 90rem;
   --bar: 4rem;
   --quick: 180ms ease-out;
+  --grip: url("../assets/grip.svg");
 }
 
 @media (min-width: 60rem) {
@@ -412,7 +413,7 @@ a {
   height: var(--tap);
   border: 0;
   border-radius: var(--radius);
-  background: var(--accent);
+  background: var(--accent) var(--grip) center / 1.5rem no-repeat;
 }
 
 .cut__range::-moz-range-thumb {
@@ -420,7 +421,7 @@ a {
   height: var(--tap);
   border: 0;
   border-radius: var(--radius);
-  background: var(--accent);
+  background: var(--accent) var(--grip) center / 1.5rem no-repeat;
 }
 
 .cut__hint {
@@ -469,15 +470,11 @@ a {
 
 @media (min-width: 60rem) {
   .name {
-    font-size: min(12.2vw, 11.1rem);
+    font-size: min(11vw, 9.9rem);
   }
 
   .name span {
     display: inline;
-  }
-
-  .name__metrics b {
-    display: block;
   }
 
   .hero__role {
@@ -486,5 +483,21 @@ a {
 
   .hero__intro {
     grid-column: 6 / -1;
+  }
+}
+
+@media (min-width: 75rem) {
+  .name__metrics b {
+    display: block;
+  }
+}
+
+@media (max-width: 59.99rem) {
+  .hero__actions {
+    gap: var(--space-1);
+  }
+
+  .hero__actions .button {
+    padding-inline: var(--space-2);
   }
 }
