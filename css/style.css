@@ -266,6 +266,7 @@ a {
 
 .bar__nav a {
   display: flex;
+  min-width: var(--tap);
   align-items: center;
   min-height: var(--tap);
 }
